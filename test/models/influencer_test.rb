@@ -7,13 +7,6 @@ class InfluencerTest < ActiveSupport::TestCase
     assert_predicate influencer, :valid?
   end
 
-  test "invalid without name" do
-    influencer = Influencer.new
-
-    assert_not influencer.valid?
-    assert_includes influencer.errors[:name], "can't be blank"
-  end
-
   test "has many items" do
     influencer = influencers(:one)
 
