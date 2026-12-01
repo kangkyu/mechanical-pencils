@@ -12,9 +12,6 @@ class Item < ApplicationRecord
 
   belongs_to :item_maker, class_name: "Maker", foreign_key: "maker_id"
 
-  has_many :item_influencers, dependent: :destroy
-  has_many :influencers, through: :item_influencers
-
   store_accessor :data, :category, :size, :color, :limited_edition
   store_accessor :data, :amazon_url, :official_url, :jetpens_url, :blick_url
 

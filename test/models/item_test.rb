@@ -39,10 +39,4 @@ class ItemTest < ActiveSupport::TestCase
 
     assert_equal Item.count, results.count
   end
-
-  test "has many influencers" do
-    item = items(:one)
-    assert_respond_to item, :influencers
-    assert_includes item.influencers, influencers(:one)
-  end
 end
