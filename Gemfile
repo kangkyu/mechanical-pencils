@@ -51,6 +51,9 @@ group :development, :test do
 
   # Linting
   gem "rubocop-rails-omakase", require: false
+
+  gem "brakeman", require: false
+  gem "bundler-audit", require: false
 end
 
 group :development do
