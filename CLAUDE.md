@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Ruby on Rails web application for tracking influencer merch collections. Users can browse merch items, mark ownership, upload proof images, and share collections via Meta Threads. Items are linked to brands (Maker model) and influencers.
+A Ruby on Rails web application for tracking influencer merch collections. Users can browse merch items, mark ownership, upload proof images, and share collections via Meta Threads. Items are linked to brands (Maker model).
 
 ## Development Commands
 
@@ -42,11 +42,10 @@ bin/rubocop
 
 **Core Models:**
 - `User` - `has_secure_password`; has many items through ownerships; has many `threads_accounts` and `api_tokens`
-- `Item` - merch product with `has_one_attached :image`, belongs to maker/brand (via `belongs_to :item_maker, foreign_key: :maker_id, class_name: "Maker"`), optionally belongs to `Influencer`. Uses `store_accessor :data` for JSON fields: `category`, `size`, `color`, `limited_edition`, `amazon_url`, `official_url`
+- `Item` - merch product with `has_one_attached :image`, belongs to maker/brand (via `belongs_to :item_maker, foreign_key: :maker_id, class_name: "Maker"`). Uses `store_accessor :data` for JSON fields: `category`, `size`, `color`, `limited_edition`, `amazon_url`, `official_url`
 - `Ownership` - join table between User and Item, `has_one_attached :proof`
 - `ItemGroup` - collections of items via `Joiner` join table
 - `Maker` - brands/manufacturers (title, origin, homepage). Displayed as "Brand" in the UI
-- `Influencer` - content creators (name, bio, platform, handle, profile_url, follower_count). `has_one_attached :avatar` with `:thumb` variant. `has_many :items, dependent: :nullify`
 - `ThreadsAccount` - stores encrypted Threads API tokens via `EncryptedJsonSerializer` on the `tokens` column
 - `ApiToken` - token-based API auth with SHA256 digest, 30-day expiry
 
@@ -60,11 +59,8 @@ bin/rubocop
 - `/items` - catalog with search/pagination (Pagy, 8 per page)
 - `/items/:id/own` and `/unown` - toggle ownership
 - `/items/collection` - user's owned items
-- `/influencers` - influencer listing
-- `/influencers/:id` - influencer profile with their merch items
 - `/users/:id/share` - Threads sharing interface
 - `/admin/items/:id/edit` and `/admin/item_groups/*` - admin-only management
-- `/admin/influencers/*` - admin influencer CRUD
 
 **JSON API** (`/api/v1/`):
 - `POST /api/v1/session` - login, returns token
@@ -76,18 +72,15 @@ bin/rubocop
 - `GET /api/v1/collection` - current user's collection
 - `GET /api/v1/me` - current user info
 - `GET /api/v1/makers` - all makers/brands with item counts
-- `GET /api/v1/influencers` - all influencers with item counts
-- `GET /api/v1/influencers/:id` - influencer detail with items
 - `GET /api/v1/users/:id` - public user profile
 - `GET /api/v1/item_groups`, `GET /api/v1/item_groups/:id` - item groups
 
 ## Important Patterns
 
-- Image variant `:thumb` defined as `resize_to_limit: [100, 100]` on `Item` and `Influencer`
+- Image variant `:thumb` defined as `resize_to_limit: [100, 100]` on `Item`
 - `EncryptedJsonSerializer` (`app/serializers/encrypted_json_serializer.rb`) encrypts/decrypts individual JSON values using `ActiveSupport::MessageEncryptor` with `secret_key_base`
 - Controller auth: web uses `ensure_login` before_action; API uses `authenticate_token!`
 - Pagination: `Pagy::Backend` in controllers, `Pagy::Frontend` in `ApplicationHelper`
 - CORS: configured in `config/initializers/cors.rb`, allows all origins for `/api/*` routes
 - Database name prefix: `post_items_` (development/test/production)
 - Maker model is displayed as "Brand" in the UI
-- Items have optional influencer association (`belongs_to :influencer, optional: true`)
