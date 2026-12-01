@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "3.4.8"
+ruby "3.4.13"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.0"
@@ -51,6 +51,9 @@ group :development, :test do
 
   # Linting
   gem "rubocop-rails-omakase", require: false
+
+  gem "brakeman", require: false
+  gem "bundler-audit", require: false
 end
 
 group :development do
