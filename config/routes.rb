@@ -46,6 +46,10 @@ Rails.application.routes.draw do
 
   root "landing#index"
 
+  get "privacy", to: "pages#privacy"
+  get "terms", to: "pages#terms"
+  get "support", to: "pages#support"
+
   resource :session
   resources :users, only: [:show] do
     member do
