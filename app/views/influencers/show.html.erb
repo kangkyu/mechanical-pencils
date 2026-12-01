@@ -38,7 +38,7 @@
 
     <% if @influencer.profile_url.present? %>
       <div class="mb-8">
-        <%= link_to @influencer.profile_url, @influencer.profile_url, target: "_blank", class: "text-sm text-indigo-600 hover:text-indigo-500" %>
+        <%= safe_link_to @influencer.profile_url, @influencer.profile_url, target: "_blank", class: "text-sm text-indigo-600 hover:text-indigo-500" %>
       </div>
     <% end %>
 

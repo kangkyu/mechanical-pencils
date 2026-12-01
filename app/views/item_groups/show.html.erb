@@ -3,7 +3,7 @@
     <div>
       <h1 class="text-2xl font-semibold mt-4 mb-1"><%= @item_group.title %></h1>
       <% if @item_group.link.present? %>
-        <p class="text-sm font-light mt-0"><%= link_to @item_group.link, @item_group.link, target: "_blank", class: "text-blue-600 hover:underline" %></p>
+        <p class="text-sm font-light mt-0"><%= safe_link_to @item_group.link, @item_group.link, target: "_blank", class: "text-blue-600 hover:underline" %></p>
       <% end %>
     </div>
     <% if signed_in? && current_user.admin? %>
@@ -33,7 +33,7 @@
       <div>
         <div class="-mt-px flex divide-x divide-gray-200">
           <div class="flex w-0 flex-1">
-            <%= link_to item.amazon_url || "#", class: "relative -mr-px inline-flex w-0 flex-1 items-center justify-center gap-x-3 rounded-bl-lg border border-transparent py-4 text-sm font-semibold text-gray-900" do %>
+            <%= safe_link_to item.amazon_url, class: "relative -mr-px inline-flex w-0 flex-1 items-center justify-center gap-x-3 rounded-bl-lg border border-transparent py-4 text-sm font-semibold text-gray-900" do %>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 text-gray-400" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
               </svg>
@@ -41,7 +41,7 @@
             <% end %>
           </div>
           <div class="-ml-px flex w-0 flex-1">
-            <%= link_to item.official_url || "#", class: "relative inline-flex w-0 flex-1 items-center justify-center gap-x-3 rounded-br-lg border border-transparent py-4 text-sm font-semibold text-gray-900" do %>
+            <%= safe_link_to item.official_url, class: "relative inline-flex w-0 flex-1 items-center justify-center gap-x-3 rounded-br-lg border border-transparent py-4 text-sm font-semibold text-gray-900" do %>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 text-gray-400" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
               </svg>
